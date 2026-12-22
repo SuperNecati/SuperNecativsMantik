@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091021">
+<title>Kim Necati Olmak İster?</title>
+<style>
+:root{color-scheme:dark;--bg:#070b15;--panel:#10192a;--line:#29354a;--gold:#f0c94d;--gold2:#fff0a0;--ink:#f6f7fb;--muted:#a6b2c7;--green:#86e5a3;--red:#ff7d87;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100svh;overflow-x:hidden}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{cursor:default}button,.answer{transition:background .18s,border-color .18s,transform .18s,opacity .2s}button:active:not(:disabled){transform:scale(.985)}[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 53% -10%,#24436c80,transparent 55%),radial-gradient(ellipse at 10% 80%,#122949a0,transparent 48%),linear-gradient(165deg,#0c1428,#070a12 70%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;background:repeating-linear-gradient(90deg,transparent 0 79px,#afc6ee2a 80px 81px),repeating-linear-gradient(0deg,transparent 0 79px,#afc6ee20 80px 81px);mask-image:linear-gradient(#000,transparent 75%)}
+.app{max-width:1390px;margin:auto;padding:0 clamp(18px,4vw,60px) 24px}.bar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff16}.brand{display:flex;align-items:center;gap:12px}.mark{width:41px;height:41px;display:grid;place-items:center;background:linear-gradient(135deg,#fbe08b,#d7a833);border-radius:11px;color:#081121;font-weight:1000;font-size:25px;box-shadow:0 0 25px #edc34622;transform:skew(-5deg)}.brand-text{font-weight:900;line-height:1.03;letter-spacing:-.045em}.brand-text small{display:block;font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--gold);margin-top:4px}.controls{display:flex;gap:8px}.icon-btn{background:#131d2e;border:1px solid #30405b;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:700;min-height:40px}.icon-btn:hover{border-color:var(--gold)}.pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em}.dot{width:7px;height:7px;background:#ff6969;border-radius:50%;box-shadow:0 0 14px #ff6969}.dash{color:var(--muted);font-size:12px}.landing{min-height:calc(100svh - 105px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(20px,5vw,80px);padding:55px 0}.landing h1{font-size:clamp(58px,8.5vw,130px);letter-spacing:-.098em;line-height:.83;margin:26px 0;color:#e8edf8;font-weight:1000;text-transform:uppercase;position:relative}.landing h1 span{color:var(--gold);display:block;text-shadow:0 0 48px #f0c94d38}.landing p{font-size:clamp(16px,1.65vw,20px);line-height:1.55;color:#aebcd2;max-width:490px;margin:28px 0}.primary{background:linear-gradient(135deg,#fff0a0,#edbb38);color:#0a1121;border:0;border-radius:9px;font-weight:900;min-height:56px;padding:15px 30px;box-shadow:0 8px 36px #edbb3825;font-size:17px}.primary:hover{background:var(--gold2)}.secondary{background:#192538;border:1px solid #364661;border-radius:9px;min-height:50px;padding:14px 22px;font-weight:750}.secondary:hover{border-color:var(--gold)}.start-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.record{font-size:12px;color:var(--muted);margin-top:20px}
+.hero{position:relative;aspect-ratio:1/1.1;display:grid;place-items:center;isolation:isolate}.hero::before,.hero::after{content:"";position:absolute;z-index:-1;inset:5%;border:1px solid #eac44b55;border-radius:50%;transform:rotate(-24deg) scaleY(.77);box-shadow:0 0 45px #eac44b0b}.hero::after{inset:12%;transform:rotate(29deg) scaleY(.76);border-color:#739dcd77}.stage-disc{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,#283b55 0,#111d32 53%,#0a1022 70%);border:1px solid #313e54;box-shadow:0 0 80px #0008,inset 0 0 50px #000;display:grid;place-items:center}.stage-disc::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px dashed #e9c55b64}.stage-disc::after{content:"";position:absolute;inset:17%;border:1px solid #63738d51;border-radius:50%}.big-n{font-size:clamp(110px,21vw,310px);line-height:1;font-weight:1000;letter-spacing:-.16em;padding-right:.15em;color:#f2c950;font-style:italic;filter:drop-shadow(0 0 30px #e4b52855)}.prize-tag{position:absolute;bottom:7%;right:0;background:#e9c14b;color:#111a2b;transform:rotate(-6deg);padding:12px 19px;font-weight:1000;box-shadow:0 10px 40px #0007;letter-spacing:-.04em;font-size:clamp(20px,3vw,40px)}.prize-tag small{display:block;font-size:10px;letter-spacing:.18em}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:28px;padding-top:25px}.arena{min-width:0;display:flex;flex-direction:column;gap:16px}.status{display:flex;justify-content:space-between;gap:12px;align-items:center}.round-label{font-weight:850;font-size:13px;letter-spacing:.08em;color:#c4d2ea}.reward{font-size:14px;font-weight:850;color:var(--gold)}.stage{position:relative;overflow:hidden;min-height:200px;display:flex;align-items:flex-end;justify-content:space-between;padding:26px 28px;background:radial-gradient(ellipse at 51% 6%,#bacaf541,transparent 38%),linear-gradient(125deg,#13263f,#111a2b 60%,#192b45);border:1px solid #33415b;border-radius:16px;isolation:isolate}.stage::before{content:"";position:absolute;top:-140px;width:70%;height:375px;left:15%;background:linear-gradient(90deg,#eed36900,#dec65b16,#fff6b831,#e5c96b09);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);z-index:-1;filter:blur(7px)}.stage::after{content:"";position:absolute;inset:auto -10% -125px;height:225px;border-radius:50%;border:1px solid #b2c5ec30;box-shadow:0 0 0 24px #b2c5ec0c,0 0 0 54px #b2c5ec09,0 0 0 84px #b2c5ec05;z-index:-1;background:#080c18}.studio-logo{position:absolute;left:50%;top:23%;transform:translateX(-50%);font-size:clamp(37px,7vw,88px);font-weight:1000;letter-spacing:-.13em;font-style:italic;color:#e9c14b;opacity:.72;filter:drop-shadow(0 0 22px #efc94d46)}.host{max-width:100%;display:flex;gap:12px;align-items:center;position:relative}.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:linear-gradient(145deg,#eac951,#a77a19);display:grid;place-items:center;color:#111827;box-shadow:0 0 0 4px #edc94c26;font-weight:900;font-size:21px}.host-copy{background:#081121df;border:1px solid #ffffff1b;padding:10px 15px;border-radius:8px;min-height:61px}.host-copy small{color:#b4c3d9;font-weight:800;font-size:10px;letter-spacing:.12em;display:block;margin-bottom:4px}.host-copy div{font-size:14px;font-weight:650;line-height:1.45}.question-card{border-radius:16px;background:linear-gradient(120deg,#18243b,#111a2b);border:1px solid #34455f;padding:clamp(18px,3vw,32px);box-shadow:0 12px 30px #03061244}.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.category{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.q-label{font-size:12px;color:#b0bdd1;font-weight:700}.question-card h2{margin:14px 0 24px;font-size:clamp(23px,3.1vw,38px);font-weight:800;line-height:1.21;letter-spacing:-.035em;min-height:2.4em;display:flex;align-items:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{display:flex;align-items:center;text-align:left;gap:12px;padding:13px 15px;border:1px solid #42516a;background:#0a1325;border-radius:10px;min-height:70px;font-size:clamp(15px,1.65vw,19px);font-weight:700;line-height:1.25}.answer:hover:not(:disabled){border-color:var(--gold);background:#1d2a40}.answer .letter{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #4a5570;border-radius:6px;color:var(--gold);font-size:15px;font-weight:850}.answer.selected{border-color:#ebc347;background:#524423;color:#fff5ca;box-shadow:0 0 20px #eac34622}.answer.selected .letter{background:var(--gold);border-color:var(--gold);color:#10192a}.answer.pass{border-color:var(--green);background:#1f4639;color:#d9ffe4}.answer.pass .letter{background:var(--green);color:#142d21;border-color:var(--green)}.answer.fail{border-color:var(--red);background:#4e2431;color:#ffe7e9}.answer.fail .letter{background:var(--red);color:#461921;border-color:var(--red)}.answer.removed{opacity:.15;pointer-events:none}.answer.removed .ans-label{visibility:hidden}.commit{display:flex;align-items:center;margin-top:14px;min-height:18px}.commit-message{color:var(--muted);font-size:13px;line-height:1.4}.commit .primary{min-height:45px;padding:12px 23px;font-size:14px;white-space:nowrap}.commit .primary:disabled{opacity:.32;box-shadow:none;cursor:default}.life-panel{border:1px solid #29364b;background:#111a2b;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}.life-label{font-weight:850;font-size:12px;color:#a9b7cd;margin-right:3px}.life{background:#192538;border:1px solid #3d4d66;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;min-height:38px}.life span{color:var(--gold);font-weight:900;font-size:15px}.life:disabled{opacity:.34;text-decoration:line-through}.life:hover:not(:disabled){border-color:var(--gold)}.ladder{border:1px solid #31425e;background:#0f1829d9;align-self:start;border-radius:16px;padding:20px 16px}.ladder h3{margin:0;font-size:17px;letter-spacing:-.025em}.ladder-sub{font-size:12px;color:#aebbd0;margin:4px 0 17px}.ladder-row{display:grid;grid-template-columns:28px 1fr 20px;gap:8px;align-items:center;padding:9px 10px;margin:3px 0;min-height:36px;border:1px solid transparent;border-radius:7px;font-size:14px;font-weight:750;color:#9aacc5}.ladder-row .step{font-size:11px;color:#778aa7}.ladder-row .num{text-align:right;font-variant-numeric:tabular-nums}.ladder-row.done{color:#c1d4db}.ladder-row.done .check{color:var(--green)}.ladder-row.current{background:#f4cb49;color:#121b2e;border-color:#ffe287;box-shadow:0 0 20px #eac94c25;font-weight:900}.ladder-row.current .step{color:#4b421e}.ladder-row.top:not(.current){color:var(--gold)}.ladder-foot{border-top:1px solid #31425e;margin-top:12px;padding:13px 5px 0;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aebbd0}.ladder-foot strong{color:#fff}.progress{display:none;height:5px;background:#28344d;border-radius:5px;overflow:hidden}.progress div{height:100%;background:var(--gold);transition:width .3s}
+.overlay{position:fixed;inset:0;background:#050912da;backdrop-filter:blur(9px);display:grid;place-items:center;padding:20px;z-index:10;overflow:auto}.modal{width:min(100%,480px);max-height:calc(100svh - 40px);overflow:auto;background:linear-gradient(145deg,#18283f,#101a2c);border:1px solid #405475;border-radius:20px;padding:clamp(22px,5vw,37px);box-shadow:0 24px 100px #000a;text-align:left}.modal h2{font-size:clamp(26px,5vw,43px);letter-spacing:-.055em;line-height:1.04;margin:13px 0}.modal p{color:#bac8dc;line-height:1.55;margin:12px 0 22px}.modal .row{display:flex;flex-wrap:wrap;gap:10px}.modal .row button{flex:1}.result{display:grid;place-items:center;min-height:calc(100svh - 105px);text-align:center;padding:36px 0}.result-inner{max-width:740px;width:100%;border:1px solid #465572;border-radius:20px;padding:clamp(24px,5vw,58px);background:radial-gradient(ellipse at 50% 0,#373a31,#131e34 60%);box-shadow:0 20px 90px #0007}.result-icon{margin:auto;display:grid;place-items:center;width:76px;height:76px;border:1px solid #e9c14b;border-radius:20px;transform:rotate(-7deg);font-size:51px;background:#f6ce4b;color:#11192a;font-style:italic;font-weight:1000;box-shadow:0 0 35px #e9c14b35}.result h2{font-size:clamp(37px,7vw,76px);font-weight:1000;margin:23px 0 10px;letter-spacing:-.07em;line-height:1}.result p{font-size:17px;color:#b8c5db;line-height:1.5;max-width:455px;margin:15px auto 24px}.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px auto;max-width:470px}.stat{padding:15px;border:1px solid #ffffff1f;border-radius:9px;background:#090f1b80}.stat small{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.stat strong{font-size:clamp(20px,4vw,35px);font-weight:950;color:var(--gold);letter-spacing:-.06em}.result .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.footer{margin-top:18px;color:#72829f;font-size:11px;display:flex;justify-content:space-between;gap:12px}.confetti{position:fixed;top:-12px;pointer-events:none;width:8px;height:14px;z-index:15;animation:fall 3s linear forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(690deg);opacity:.15}}.pulse{animation:pulse .25s ease-out}@keyframes pulse{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){.game{grid-template-columns:minmax(0,1fr) 230px;gap:15px}.ladder{padding:16px 10px}.stage{min-height:165px}.life{font-size:11px;padding:8px}.life-label{width:100%}.landing{grid-template-columns:1.1fr .9fr}}@media(max-width:650px){.app{padding:0 13px 15px}.bar{height:61px}.mark{width:34px;height:34px;font-size:20px}.brand-text{font-size:13px}.brand-text small{font-size:9px}.icon-btn{font-size:12px;padding:8px 10px;min-height:36px}.landing{min-height:calc(100svh - 84px);display:flex;flex-direction:column-reverse;justify-content:center;gap:10px;padding:25px 5px 35px;text-align:center}.hero{width:min(62vw,245px);aspect-ratio:1;flex:none}.big-n{font-size:clamp(105px,34vw,180px)}.prize-tag{font-size:18px;padding:8px 10px;right:-4%;bottom:5%}.landing h1{font-size:clamp(53px,13vw,81px);margin:15px 0;line-height:.86}.landing p{margin:16px auto;font-size:15px}.start-row{justify-content:center}.primary{min-height:49px}.game{display:flex;flex-direction:column;padding-top:14px;gap:13px}.arena{gap:10px}.status{margin-bottom:0}.progress{display:block}.stage{min-height:122px;padding:12px;border-radius:12px}.studio-logo{top:8%;font-size:43px;opacity:.37}.host{gap:9px}.avatar{width:36px;height:36px;flex-basis:36px;font-size:17px}.host-copy{padding:8px 10px;min-height:48px}.host-copy div{font-size:12px}.question-card{padding:15px;border-radius:12px}.question-card h2{font-size:23px;margin:11px 0 16px;min-height:0}.answers{gap:8px;grid-template-columns:1fr}.answer{min-height:51px;padding:8px 10px;font-size:15px}.answer .letter{width:30px;height:30px;flex-basis:30px;font-size:13px}.commit{margin-top:13px;gap:8px}.commit-message{font-size:11px}.commit .primary{min-height:42px;padding:10px 15px}.life-panel{gap:6px;padding:9px}.life-label{width:auto;font-size:10px;flex-basis:100%}.life{padding:6px 8px;min-height:34px;font-size:10px;gap:5px}.life span{font-size:13px}.ladder{width:100%;padding:12px}.ladder h3{font-size:14px}.ladder-sub{display:none}.ladder-list{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px}.ladder-row{grid-template-columns:17px 1fr;gap:2px;min-height:28px;margin:0;padding:4px 5px;font-size:11px}.ladder-row .check{display:none}.ladder-row .step{font-size:9px}.ladder-foot{padding:9px 2px 0;margin-top:8px;font-size:11px}.footer{font-size:10px}.result{min-height:calc(100svh - 90px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+
+/* Necati'nin sarı gözlüğü: ölçeklenebilir, özgün arayüz simgesi. */
+.glasses{--frame-width:clamp(4px,.85vw,9px);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9%;width:100%;aspect-ratio:2.95;vertical-align:middle;filter:drop-shadow(0 5px 8px #03060caa);isolation:isolate}
+.glasses i{display:block;position:relative;width:43%;height:86%;border:var(--frame-width) solid #f5d242;border-top-color:#fff09b;border-radius:18% 18% 32% 32%;background:linear-gradient(148deg,#26374e 0%,#0b1324 45%,#080d19 80%);box-shadow:inset 0 0 0 1px #f7e7a42a,inset 0 7px 8px #6382a226}
+.glasses i:after{content:"";position:absolute;width:44%;height:18%;background:#ecf4ff45;left:8%;top:12%;transform:skew(-26deg);border-radius:3px}
+.glasses:before{content:"";position:absolute;width:16%;height:29%;top:26%;left:42%;border-top:var(--frame-width) solid #f5d242;border-radius:48% 48% 0 0;z-index:-1}
+.glasses:after{content:"";position:absolute;inset:25% 0 auto;height:var(--frame-width);background:#eac341;border-radius:4px;z-index:-1}
+.hero-glasses{position:absolute;width:62%;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-8deg);z-index:3;filter:drop-shadow(0 9px 12px #020509aa) drop-shadow(0 0 20px #efc33260)}
+.studio-glasses{--frame-width:clamp(2px,.45vw,5px);width:1.04em;margin-right:.16em;transform:rotate(-8deg);vertical-align:baseline;opacity:1}
+.avatar{background:#18243b;border:1px solid #d3af43;box-shadow:0 0 0 4px #edc94c26}
+.avatar-glasses{--frame-width:2px;width:77%;transform:rotate(-8deg)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="bar"><div class="brand"><div class="mark" aria-hidden="true">N</div><div class="brand-text">KİM NECATİ<small>OLMAK İSTER?</small></div></div><div class="controls"><button class="icon-btn" id="mute" aria-pressed="false">♪ Ses açık</button><button class="icon-btn" id="home" hidden>Ana menü</button></div></header>
+<main>
+<section class="landing" id="landing">
+<div><div class="pill"><span class="dot"></span> YARIŞMA BAŞLIYOR</div><h1>Kim<span>Necati</span>olmak<br>ister?</h1><p>Fenerbahçe'ye dair 12 soru, üç joker ve büyük ödül. Jüriyi ikna edebilecek misin?</p><div class="start-row"><button class="primary" id="start">Yarışmaya katıl&nbsp; →</button></div><div class="record" id="record"></div></div>
+<div class="hero" aria-hidden="true"><div class="stage-disc"><div class="big-n">N</div><span class="glasses hero-glasses" aria-hidden="true"><i></i><i></i></span></div><div class="prize-tag"><small>BÜYÜK ÖDÜL</small>1.000.000 SAFİ</div></div>
+</section>
+<section id="game" class="game" hidden>
+<div class="arena">
+<div class="status"><span class="round-label" id="round">SORU 01 / 12</span><span class="reward" id="reward">100 SAFİ</span></div><div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+<div class="stage"><div class="studio-logo" aria-hidden="true"><span class="glasses studio-glasses"><i></i><i></i></span>NECATİ</div><div class="host"><div class="avatar" aria-hidden="true"><span class="glasses avatar-glasses"><i></i><i></i></span></div><div class="host-copy"><small>SUNUCU</small><div aria-live="polite" id="host-line">Hoş geldiniz. İlk sorumuz geliyor.</div></div></div></div>
+<div class="question-card" id="question-card"><div class="q-top"><span class="category" id="category"></span><span class="q-label">Dört seçenek</span></div><h2 id="question"></h2><div class="answers" id="answers"></div><div class="commit"><span id="message" class="commit-message" aria-live="polite">Cevabınızı seçin.</span></div></div>
+<div class="life-panel"><span class="life-label">JOKERLER</span><button class="life" id="half"><span>½</span> %50 Mantıksızlık</button><button class="life" id="necati"><span>N</span> Necati'ye Sor</button><button class="life" id="expert"><span>?</span> Bir Bilene Sor</button></div>
+</div>
+<aside class="ladder"><h3>Ödül merdiveni</h3><div class="ladder-sub">Büyük ödüle giden yol</div><div class="ladder-list" id="ladder"></div><div class="ladder-foot"><span>Kazanılan</span><strong id="earned">0 Safi</strong></div></aside>
+</section>
+<section id="result" class="result" hidden><div class="result-inner"><div class="result-icon" id="result-icon">N</div><h2 id="result-title"></h2><p id="result-line"></p><div class="result-stats"><div class="stat"><small>Tamamlanan soru</small><strong id="result-rounds"></strong></div><div class="stat"><small>Ödül</small><strong id="result-prize"></strong></div></div><div class="row"><button class="primary" id="retry">Tekrar yarış</button><button class="secondary" id="result-home">Ana menü</button></div></div></section>
+</main>
+<footer id="footer" class="footer" hidden><span>Kim Necati Olmak İster? · Bağımsız parodi oyunu</span><span>© 2026</span></footer>
+</div>
+<div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden><div class="modal"><span class="category" id="modal-label"></span><h2 id="modal-title"></h2><p id="modal-text"></p><div class="row"><button id="modal-cancel" class="secondary" hidden>Vazgeç</button><button id="modal-ok" class="primary">Tamam</button></div></div></div>
+<script>
+'use strict';
+// Historical question references: Fenerbahçe 2016 Tüzüğü art. 2; https://www.fenercell.com/kurumsal/kulubumuz/19
+// GSB Tarihte Bu Ay: https://yayinlar.gsb.gov.tr/Public/Files/may%C4%B1s-haziran-2022.pdf
+// TFF archive and match: https://www.tff.org/Default.aspx?pageId=545 ; https://www.tff.org/Default.aspx?macId=14912&pageID=528
+// UEFA articles: https://www.uefa.com/uefachampionsleague/news/019e-0e6b0bc1b6bc-30484489927b-1000--fenerbahce-secure-alex-agreement/
+// https://www.uefa.com/news-media/news/01d5-0f85a789c788-f8d9b9b35d18-1000--brazilian-stars-stay-put-at-fenerbahce/
+// https://www.uefa.com/uefachampionsleague/news/0254-0d7bd3b2a2b4-2532fdd969ef-1000--deivid-crowns-fenerbahce-fightback/
+// https://www.uefa.com/uefachampionsleague/news/01cc-0e6f32369e92-cbc6dc8b7807-1000--chelsea-head-through-to-semi-finals/
+// https://www.uefa.com/uefaeuropaleague/news/025a-0ea90a67d417-5f5c3267da48-1000--cardozo-double-helps-benfica-clinch-final-berth/
+// https://admin.euroleague.net/main/results/showgame?gamecode=263&seasoncode=E2016
+// Each row: category, original question, actual correct answer, three alternatives.
+const easy=[
+["Kulüp tarihi","Fenerbahçe hangi yıl kuruldu?","1907","1905","1903","1923"],
+["Kulüp tarihi","Fenerbahçe'nin geleneksel forma renkleri hangileridir?","Sarı – lacivert","Sarı – kırmızı","Siyah – beyaz","Bordo – mavi"],
+["İstanbul","Fenerbahçe Spor Kulübü'nün merkezi İstanbul'un hangi ilçesindedir?","Kadıköy","Beşiktaş","Beyoğlu","Bakırköy"],
+["Efsaneler","Alex de Souza hangi ülkenin millî takımında oynadı?","Brezilya","Arjantin","Uruguay","Portekiz"],
+["Derbi tarihi","6 Kasım 2002'deki Fenerbahçe – Galatasaray derbisi kaç kaç bitti?","6 – 0","2 – 1","0 – 0","3 – 3"],
+["Efsaneler","Fenerbahçe efsanesi Lefter'in lakabı hangisidir?","Ordinaryüs","İmparator","Kral","Sihirbaz"],
+["Basketbol","Fenerbahçe erkek basketbol takımı ilk EuroLeague şampiyonluğunu hangi yıl kazandı?","2017","2012","2007","2020"],
+["Kulüp tarihi","Fenerbahçe'nin 100. kuruluş yılı hangisidir?","2007","2005","2003","2010"]
+];
+const medium=[
+["Kulüp tarihi","Fenerbahçe'nin ilk başkanı kimdir?","Ziya Songülen","Ali Şen","Aziz Yıldırım","Şükrü Saracoğlu"],
+["Avrupa","2007–08 Şampiyonlar Ligi çeyrek finalinde Fenerbahçe'nin rakibi kimdi?","Chelsea","Real Madrid","Bayern Münih","Juventus"],
+["Basketbol","2017 EuroLeague finalinde Fenerbahçe hangi takımı mağlup etti?","Olympiacos","Real Madrid","CSKA Moskova","Barcelona"],
+["Efsaneler","Alex de Souza Fenerbahçe'ye hangi yıl transfer oldu?","2004","2001","2007","2010"],
+["Avrupa","Fenerbahçe 2012–13 UEFA Avrupa Ligi yarı finalinde hangi takımla eşleşti?","Benfica","Ajax","Valencia","Liverpool"],
+["Basketbol","2017 EuroLeague şampiyonu Fenerbahçe'nin başantrenörü kimdi?","Željko Obradović","Ergin Ataman","Dimitris Itoudis","Ettore Messina"],
+["Efsaneler","Roberto Carlos, Fenerbahçe'ye transfer olmadan önce hangi kulüpte forma giydi?","Real Madrid","Barcelona","Arsenal","Manchester United"],
+["Avrupa","2007–08 Şampiyonlar Ligi çeyrek finali ilk maçında Chelsea'ye karşı Fenerbahçe'nin galibiyet golünü kim attı?","Deivid","Alex","Semih Şentürk","Lugano"]
+];
+const hard=[
+["Kulüp tarihi","Fenerbahçe'nin ilk kulüp renkleri hangileriydi?","Sarı – beyaz","Sarı – kırmızı","Lacivert – beyaz","Yeşil – sarı"],
+["Avrupa","2008'de Fenerbahçe, Şampiyonlar Ligi son 16 turunda hangi takımı penaltılarla eledi?","Sevilla","Roma","Porto","Lyon"],
+["Avrupa","2007–08 Şampiyonlar Ligi'nde Fenerbahçe'nin teknik direktörü kimdi?","Zico","Daum","Aykut Kocaman","Aragones"],
+["Basketbol","2017 EuroLeague finali Fenerbahçe lehine hangi skorla sonuçlandı?","80 – 64","78 – 77","101 – 98","65 – 62"],
+["Efsaneler","Alex de Souza Fenerbahçe'ye hangi Brezilya kulübünden geldi?","Cruzeiro","Santos","Grêmio","Vasco da Gama"],
+["Avrupa","2008'de Kadıköy'de Chelsea karşısındaki 2–1'lik galibiyette, Fenerbahçe'nin beraberlik golünü kim attı?","Kazım Kazım","Uğur Boral","Kežman","Edu"],
+["Süper Lig","2010–11 Süper Lig sezonunun son haftasında Fenerbahçe'nin karşılaştığı takım hangisiydi?","Sivasspor","Bursaspor","Trabzonspor","Kayserispor"],
+["Basketbol","Fenerbahçe'nin ilk EuroLeague kupasını kazandığı 2017 finali hangi salonda oynandı?","Sinan Erdem Spor Salonu","Ülker Spor ve Etkinlik Salonu","Abdi İpekçi Spor Salonu","Ankara Arena"],
+["Süper Lig","2010–11 Süper Lig sezonunu Fenerbahçe kaç puanla tamamladı?","82","75","90","71"],
+["Avrupa","Fenerbahçe 2012–13 UEFA Avrupa Ligi yarı finalinin rövanşında Benfica'ya hangi skorla yenildi?","3 – 1","2 – 0","4 – 2","1 – 0"]
+];
+const prizes=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000];
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('tr-TR'), letters=['A','B','C','D'];
+const neutralLines=["Cevabınız kayda geçti. Sıradaki soruya geçiyoruz.","Jüri notlarını aldı. Devam edelim.","İlginç bir tercih. Değerlendirme daha sonra yapılacak."];
+let state=null,scene='landing',muted=false,modalAction=null,modalCancel=null,resolveTimer=null,focusBack=null;
+function storeGet(key, fallback){try{return localStorage.getItem(key)??fallback}catch{return fallback}}function storeSet(key,val){try{localStorage.setItem(key,val)}catch{}}
+muted=storeGet('necatiSound','on')==='off';
+// Original score and cues: three intensity levels, procedural orchestral/electronic synthesis.
+// No samples or borrowed TV-theme melodies. All sound is generated locally via Web Audio.
+let audioCtx=null, master=null, compressor=null, fxBus=null, musicBus=null,
+    reverb=null, wet=null, noiseBuffer=null, bgmInterval=null, nextBeat=0, beat=0;
+const F=m=>440*Math.pow(2,(m-69)/12);
+function audioInit(){
+ if(muted)return false;
+ try{
+  if(!audioCtx){
+   const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return false;
+   audioCtx=new Context();
+   master=audioCtx.createGain();master.gain.value=.78;
+   compressor=audioCtx.createDynamicsCompressor();compressor.threshold.value=-20;compressor.knee.value=18;compressor.ratio.value=5;compressor.attack.value=.008;compressor.release.value=.22;
+   master.connect(compressor);compressor.connect(audioCtx.destination);
+   fxBus=audioCtx.createGain();fxBus.gain.value=.8;fxBus.connect(master);
+   const sr=audioCtx.sampleRate,len=Math.ceil(sr*2.4);
+   noiseBuffer=audioCtx.createBuffer(1,len,sr);const noise=noiseBuffer.getChannelData(0);
+   for(let i=0;i<len;i++)noise[i]=Math.random()*2-1;
+   const ir=audioCtx.createBuffer(2,len,sr);
+   for(let ch=0;ch<2;ch++){const x=ir.getChannelData(ch);for(let i=0;i<len;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.8)*.42}
+   reverb=audioCtx.createConvolver();reverb.buffer=ir;wet=audioCtx.createGain();wet.gain.value=.26;reverb.connect(wet);wet.connect(master);fxBus.connect(reverb);
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return true;
+ }catch{return false}
+}
+function setAudioMuted(v){
+ if(!master||!audioCtx)return;
+ const t=audioCtx.currentTime;
+ master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(v?0:.78,t,.015);
+}
+function voice(m,t,len,vol=.08,opt={}){
+ if(muted||!audioCtx||!fxBus||len<=0)return;
+ const out=opt.out||fxBus;if(!out)return;
+ const osc=audioCtx.createOscillator(), env=audioCtx.createGain(),filter=audioCtx.createBiquadFilter(),freq=opt.hz?m:F(m);
+ osc.type=opt.type||'triangle';osc.frequency.setValueAtTime(freq,t);
+ if(opt.detune)osc.detune.value=opt.detune;
+ if(opt.slide)osc.frequency.exponentialRampToValueAtTime(Math.max(1,opt.hz?opt.slide:F(opt.slide)),t+len*.85);
+ filter.type='lowpass';filter.frequency.setValueAtTime(opt.cutoff||5800,t);filter.Q.value=opt.q||.55;
+ if(opt.sweep)filter.frequency.exponentialRampToValueAtTime(opt.sweep,t+len*.85);
+ const a=Math.min(opt.attack??.015,len*.4), hold=Math.max(t+a,t+len*(opt.hold??.38));
+ env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);
+ env.gain.exponentialRampToValueAtTime(Math.max(.00015,vol*(opt.sustain??.58)),hold);
+ env.gain.exponentialRampToValueAtTime(.0001,t+len);
+ osc.connect(filter);filter.connect(env);env.connect(out);osc.start(t);osc.stop(t+len+.025);
+ osc.onended=()=>{osc.disconnect();filter.disconnect();env.disconnect()};
+}
+function noiseHit(t,len,vol,band=1700,attack=.004,out=fxBus,endBand=0){
+ if(muted||!audioCtx||!noiseBuffer||!out)return;
+ const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noiseBuffer;
+ filter.type='bandpass';filter.frequency.setValueAtTime(band,t);filter.Q.value=.8;if(endBand)filter.frequency.exponentialRampToValueAtTime(endBand,t+len*.95);
+ const a=Math.min(attack,len*.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ src.connect(filter);filter.connect(g);g.connect(out);src.start(t,Math.random()*.04);src.stop(t+len+.01);src.onended=()=>{src.disconnect();filter.disconnect();g.disconnect()};
+}
+function drum(t,vol=.12,out=fxBus,deep=true){
+ voice(deep?98:165,t,deep?.42:.25,vol,{hz:true,type:'sine',slide:deep?37:57,attack:.004,cutoff:450,out});
+ voice(deep?143:210,t,.18,vol*.27,{hz:true,type:'triangle',slide:deep?52:92,attack:.004,cutoff:540,out});
+ noiseHit(t,.09,vol*.34,deep?325:1050,.003,out);
+}
+function string(m,t,len,vol,out=fxBus){
+ voice(m,t,len,vol,{type:'sawtooth',detune:-7,cutoff:1350,attack:Math.min(.20,len*.22),hold:.68,sustain:.72,out});
+ voice(m,t,len,vol*.62,{type:'triangle',detune:8,cutoff:2500,attack:Math.min(.18,len*.20),hold:.76,sustain:.67,out});
+}
+function brass(m,t,len,vol,out=fxBus){
+ voice(m,t,len,vol,{type:'sawtooth',cutoff:600,sweep:2200,attack:Math.min(.09,len*.25),hold:.72,sustain:.67,out});
+ voice(m-12,t,len,vol*.33,{type:'triangle',cutoff:800,attack:.035,hold:.6,out});
+}
+function pluck(m,t,len,vol,out=fxBus){
+ voice(m,t,len,vol,{type:'triangle',cutoff:2400,attack:.009,hold:.20,sustain:.30,out});
+ voice(m+12,t,len*.66,vol*.22,{type:'sine',attack:.004,hold:.15,sustain:.22,out});
+}
+function impact(t,vol=.22){
+ drum(t,vol);noiseHit(t,.65,vol*.55,1200,.006,fxBus,300);voice(37,t,.88,vol*.50,{hz:false,type:'triangle',cutoff:310,attack:.012});
+}
+function duckMusic(t){
+ if(!musicBus||muted)return;
+ const gain=musicBus.gain;
+ gain.cancelScheduledValues(t);
+ gain.setTargetAtTime(.23,t,.008);
+ gain.setTargetAtTime(.74,t+.15,.085);
+}
+function sfx(kind){
+ if(!audioInit())return;const t=audioCtx.currentTime+.008;
+ // The foreground click is intentionally louder than the score and identical for every answer.
+ if(kind==='select'){
+  duckMusic(t);
+  noiseHit(t,.074,.16,2650,.002,fxBus,1150);
+  voice(160,t,.11,.125,{hz:true,type:'triangle',slide:74,attack:.002,hold:.14,sustain:.22,cutoff:1850});
+  voice(660,t+.008,.12,.12,{hz:true,type:'triangle',slide:440,attack:.003,hold:.17,sustain:.24,cutoff:3200});
+  voice(1320,t+.013,.075,.049,{hz:true,type:'sine',attack:.002,hold:.12,sustain:.20});
+ }else if(kind==='question'){
+  noiseHit(t,.28,.032,700,.09,fxBus,2100);pluck(50,t+.10,.23,.038);
+ }else if(kind==='joker'){
+  duckMusic(t);noiseHit(t,.06,.085,2100,.003);[62,69,74,81].forEach((n,i)=>pluck(n,t+i*.068,.38,.071));
+  noiseHit(t,.33,.032,2600,.11);
+ }else if(kind==='intro'){
+  impact(t,.19);[38,45,50].forEach(n=>brass(n,t+.02,.62,.046));
+  [62,65,69,76].forEach((n,i)=>pluck(n,t+.24+i*.13,.75,.07));
+  [50,57,62,65].forEach(n=>string(n,t+.60,1.6,.036));
+ }else if(kind==='confirm'){
+  // 1.4-second jury reveal: accelerando heartbeat, rising dissonance; same for all contestants.
+  [.00,.34,.61,.81,1.00,1.16].forEach((d,i)=>drum(t+d,.055+i*.015,fxBus,i<3));
+  noiseHit(t,1.29,.09,420,.65,fxBus,4700);
+  [45,50,63,68].forEach((n,i)=>string(n,t+i*.07,1.31-i*.07,.021+i*.003));
+  voice(52,t,1.33,.037,{type:'triangle',slide:61,attack:.32,hold:.92,sustain:.90,sweep:2900});
+ }else if(kind==='pass'){
+  impact(t,.12);[50,57,62,66,69].forEach(n=>brass(n,t+.045,.83,.044));
+  [66,69,74,81].forEach((n,i)=>pluck(n,t+.11+i*.10,.57,.067));
+  [57,62,66,69].forEach(n=>string(n,t+.30,1.27,.035));
+ }else if(kind==='fail'){
+  impact(t,.17);[57,52,46,38].forEach((n,i)=>brass(n,t+i*.17,.68,.047));
+  [38,45,49,53].forEach(n=>string(n,t+.13,1.62,.032));
+  noiseHit(t+.22,1.45,.027,1000,.15,fxBus,250);
+ }else if(kind==='win'){
+  // Original standalone final fanfare: D minor tension resolves to bright D major.
+  impact(t,.23);const chords=[[38,50,57,65],[34,46,53,62],[43,55,62,67],[45,52,61,67],[38,50,57,66,74]];
+  chords.forEach((c,i)=>{const time=t+i*.60;c.forEach(n=>{brass(n,time,i===4?2.3:.72,.051);string(n+12,time,i===4?2.4:.77,.026)});drum(time,.075)});
+  [74,77,81,79,77,74,76,81,83,78,81,86].forEach((n,i)=>pluck(n,t+.08+i*.21,.57,.068));
+  [62,66,69,74,78,81].forEach(n=>pluck(n,t+2.54,2.1,.052));noiseHit(t+2.38,1.1,.056,2100,.24,fxBus,5300);
+ }
+}
+function stopBgm(){
+ if(bgmInterval!==null)clearInterval(bgmInterval);bgmInterval=null;
+ if(musicBus&&audioCtx){
+  const old=musicBus;musicBus=null;const t=audioCtx.currentTime;
+  old.gain.cancelScheduledValues(t);old.gain.setTargetAtTime(.0001,t,.055);
+  setTimeout(()=>{try{old.disconnect()}catch{}},340);
+ }
+}
+function startBgm(){
+ stopBgm();if(!audioInit()||scene!=='game'||state?.phase!=='select')return;
+ musicBus=audioCtx.createGain();musicBus.gain.setValueAtTime(.0001,audioCtx.currentTime);musicBus.gain.setTargetAtTime(.74,audioCtx.currentTime,.24);
+ musicBus.connect(master);musicBus.connect(reverb);beat=0;nextBeat=audioCtx.currentTime+.045;
+ const chords=[[38,50,57,62,65,69],[34,46,53,57,62,65],[43,55,62,67,70,74],[33,45,52,55,61,70]];
+ function schedule(){
+  if(muted||scene!=='game'||!musicBus||document.hidden)return;
+  if(nextBeat<audioCtx.currentTime-.15)nextBeat=audioCtx.currentTime+.04;
+  let cap=0;while(nextBeat<audioCtx.currentTime+.14&&cap++<8){
+   const level=Math.min(3,Math.floor((state?.index||0)/4)+1),final=state?.index===11,step=60/(level===1?78:level===2?90:final?110:100)/2,t=nextBeat,b=beat++,pos=b%8,ch=chords[Math.floor(b/8)%chords.length],out=musicBus;
+   const root=ch[0],toneVol=[0,.041,.049,.056][level];
+   if(pos===0){ch.slice(1,5).forEach(n=>string(n,t,step*7.8,.014+level*.004,out));drum(t,.059+level*.011,out)}
+   if(pos===0||pos===4||level>1&&pos===6){voice(root,t,step*(pos===0?3:1.8),.066+level*.008,{type:'triangle',cutoff:540,attack:.065,hold:.59,out});voice(root-12,t,step*1.6,.032,{type:'sine',attack:.04,out})}
+   const arp=[2,3,2,4,3,2,5,4];let n=ch[arp[pos]]+(level===3&&pos%4===3?12:0);
+   if(level>1||pos%2===0)pluck(n,t,step*.88,toneVol,out);
+   if(pos%2===0)noiseHit(t,.06,.018+level*.005,3100+level*450,.002,out);
+   if(level>1&&pos===4)drum(t,.042+level*.009,out,false);
+   if(level===3&&pos%2===1){noiseHit(t,.11,.026,5800,.005,out);if(final)pluck(ch[4]+12,t+step*.42,step*.46,.036,out)}
+   if(pos===7&&level>1)voice(ch[3]-12,t,step*.90,.032,{type:'triangle',slide:ch[4]-12,attack:.02,out});
+   nextBeat+=step;
+  }
+ }
+ schedule();bgmInterval=setInterval(schedule,65);
+}
+function updateSound(){$('mute').textContent=muted?'♪ Ses kapalı':'♪ Ses açık';$('mute').setAttribute('aria-pressed',String(muted))}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function choose(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function makeRun(){return [...shuffle(easy).slice(0,4),...shuffle(medium).slice(0,4),...shuffle(hard).slice(0,4)].map(([cat,q,correct,...wrong])=>({cat,q,correct,choices:shuffle([correct,...wrong])}))}
+function updateRecord(){let b=Number(storeGet('necatiBest',0));$('record').textContent=b?'En iyi derecen: '+b+' / 12 · '+fmt(prizes[b-1]||0)+' Safi':''}
+function setScene(next){scene=next;for(const s of ['landing','game','result'])$(s).hidden=s!==next;$('home').hidden=next!=='game';$('footer').hidden=next==='landing';if(next!=='game')stopBgm();window.scrollTo(0,0)}
+function openModal(label,title,copy,ok='Tamam',action=null,cancel=false){focusBack=document.activeElement;$('modal-label').textContent=label;$('modal-title').textContent=title;$('modal-text').textContent=copy;$('modal-ok').textContent=ok;$('modal-cancel').hidden=!cancel;modalAction=action;modalCancel=null;$('overlay').hidden=false;$('modal-ok').focus()}
+function closeModal(run,restore=true){const fn=run?modalAction:modalCancel;modalAction=null;modalCancel=null;$('overlay').hidden=true;if(restore&&focusBack?.isConnected)focusBack.focus();focusBack=null;if(fn)fn()}
+function toHome(){clearTimeout(resolveTimer);resolveTimer=null;if(!$('overlay').hidden)closeModal(false,false);state=null;updateRecord();setScene('landing');$('start').focus()}
+function startGame(){clearTimeout(resolveTimer);resolveTimer=null;document.querySelectorAll('.confetti').forEach(e=>e.remove());state={questions:makeRun(),index:0,selected:null,phase:'select',removed:new Set(),used:{half:false,necati:false,expert:false},completed:0,approved:0,blockCorrect:0};setScene('game');$('host-line').textContent='Hoş geldiniz. İlk sorumuz geliyor.';renderQuestion();sfx('intro');startBgm()}
+function questionNow(){return state.questions[state.index]}
+function renderLadder(){const list=$('ladder');list.replaceChildren();for(let i=prizes.length-1;i>=0;i--){const el=document.createElement('div');el.className='ladder-row'+(i===state.index?' current':'')+(i<state.completed?' done':'')+(i===11?' top':'');const step=document.createElement('span');step.className='step';step.textContent=String(i+1).padStart(2,'0');const num=document.createElement('span');num.className='num';num.textContent=fmt(prizes[i]);const check=document.createElement('span');check.className='check';check.textContent=i<state.approved?'✓':i<state.completed?'·':i===state.index?'›':'';el.append(step,num,check);list.append(el)}$('earned').textContent=fmt(prizes[state.approved-1]||0)+' Safi'}
+function syncButtons(){const locked=state.phase!=='select';$('home').disabled=locked;for(const key of ['half','necati','expert'])$(key).disabled=locked||state.used[key]}
+function renderQuestion(){const q=questionNow();state.selected=null;state.removed=new Set();state.phase='select';$('round').textContent='SORU '+String(state.index+1).padStart(2,'0')+' / 12';$('reward').textContent=fmt(prizes[state.index])+' SAFİ';$('progress-fill').style.width=(state.index/12*100)+'%';$('category').textContent=q.cat;$('question').textContent=q.q;$('message').textContent='Cevabınızı seçin.';const a=$('answers');a.replaceChildren();q.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.dataset.index=i;b.setAttribute('aria-pressed','false');const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i];const ans=document.createElement('span');ans.className='ans-label';ans.textContent=label;b.append(letter,ans);b.addEventListener('click',()=>select(i));a.append(b)});$('question-card').classList.remove('pulse');void $('question-card').offsetWidth;$('question-card').classList.add('pulse');renderLadder();syncButtons()}
+function select(i){if(!state||state.phase!=='select'||!$('overlay').hidden||state.removed.has(i)||!Number.isInteger(i)||i<0||i>=questionNow().choices.length)return;state.selected=i;state.phase='checking';for(const b of $('answers').children){const yes=Number(b.dataset.index)===i;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes));b.disabled=true}$('message').textContent='Cevabınız kaydedildi.';sfx('select');syncButtons();resolveTimer=setTimeout(evaluate,180)}
+function evaluate(){
+resolveTimer=null;if(!state||state.phase!=='checking')return;
+const picked=questionNow().choices[state.selected];
+if(picked===questionNow().correct)state.blockCorrect++;
+state.completed++;
+const gate=state.completed%4===0;
+$('progress-fill').style.width=(state.completed/12*100)+'%';
+if(!gate){
+state.phase='next';$('host-line').textContent=neutralLines[(state.completed-1)%3];nextQuestion(true);return;
+}
+$('host-line').textContent='Jüri dört cevabınızı birlikte değerlendiriyor…';$('message').textContent='Tur değerlendirmesi yapılıyor.';state.phase='checking';syncButtons();stopBgm();sfx('confirm');resolveTimer=setTimeout(reviewBlock,1400)
+}
+function reviewBlock(){
+resolveTimer=null;if(!state||state.phase!=='checking')return;
+if(state.blockCorrect>0){state.phase='failed';$('host-line').textContent='Bu kadar mantıklı düşünerek ilerleyemezsiniz.';$('message').textContent='Jüri kararı: yarışma sona erdi.';syncButtons();sfx('fail');resolveTimer=setTimeout(()=>endGame(false),2000);return}
+state.approved=state.completed;state.blockCorrect=0;$('host-line').textContent=state.approved===12?"Tebrikler. Artık bir Necati'siniz!":state.approved===8?'Fikirleriniz giderek olgunlaşıyor.':'Olağanüstü bir analiz!';$('message').textContent='Tur onaylandı! '+fmt(prizes[state.approved-1])+' Safi kazandınız.';renderLadder();let best=Number(storeGet('necatiBest',0));if(state.approved>best)storeSet('necatiBest',state.approved);sfx('pass');if(state.approved===12){state.phase='won';syncButtons();resolveTimer=setTimeout(()=>endGame(true),1500)}else{state.phase='next';syncButtons();resolveTimer=setTimeout(()=>nextQuestion(false),2200)}
+}
+function nextQuestion(preserveHost=false){resolveTimer=null;if(!state||state.phase!=='next')return;state.index++;if(state.index===11)$('host-line').textContent='Büyük ödül için son sorunuz.';else if(!preserveHost)$('host-line').textContent='Sıradaki soruyla devam edelim.';renderQuestion();sfx('question');if(!preserveHost)startBgm()}
+function endGame(won){resolveTimer=null;const count=state.completed,prize=prizes[state.approved-1]||0;setScene('result');$('result-icon').textContent=won?'N':'×';$('result-title').textContent=won?"Tebrikler. Artık bir Necati'siniz!":"Yarışma sona erdi.";$('result-line').textContent=won?'Fikirlerinizle bütün stüdyoyu ikna ettiniz. Necati unvanını sonuna kadar hak ettiniz.':'Bu kadar mantıklı düşünerek ilerleyemezsiniz.';$('result-rounds').textContent=count+' / 12';$('result-prize').textContent=fmt(prize)+' Safi';if(won){sfx('win');confetti()}$('retry').focus()}
+function confetti(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<70;i++){const x=document.createElement('div');x.className='confetti';x.style.left=Math.random()*100+'vw';x.style.background=choose(['#f9cd42','#fff3ad','#5988e4','#f9fafb']);x.style.animationDelay=Math.random()*.8+'s';x.style.setProperty('--drift',(Math.random()*160-80)+'px');document.body.append(x);setTimeout(()=>x.remove(),4200)}}
+function useJoker(key){if(!state||state.phase!=='select'||state.used[key])return;state.used[key]=true;const q=questionNow();if(key==='half'){let wrong=shuffle(q.choices.map((v,i)=>v===q.correct?-1:i).filter(i=>i>=0)).slice(0,2);for(const i of wrong){state.removed.add(i);$('answers').children[i].classList.add('removed');$('answers').children[i].disabled=true}if(state.removed.has(state.selected)){state.selected=null;for(const b of $('answers').children){b.classList.remove('selected');b.setAttribute('aria-pressed','false')}$('message').textContent='Kalan iki seçenekten birini seçin.'}$('host-line').textContent='İki seçenek stüdyodan kaldırıldı.'}else if(key==='necati'){let options=q.choices.map((v,i)=>({v,i})).filter(o=>o.v!==q.correct&&!state.removed.has(o.i));let pick=choose(options);openModal('NECATİ’YE SOR','Necati’nin görüşü','Bence kesinlikle '+letters[pick.i]+': '+pick.v+'. Başka türlü düşünmek mümkün değil.','Anladım');}else{openModal('BİR BİLENE SOR','Uzmanın cevabı','Doğru cevap: '+letters[q.choices.indexOf(q.correct)]+': '+q.correct+'.','Anladım')}syncButtons();sfx('joker')}
+$('start').addEventListener('click',startGame);$('retry').addEventListener('click',startGame);$('result-home').addEventListener('click',toHome);$('home').addEventListener('click',()=>{if(state?.phase!=='select')return;openModal('YARIŞMADAN AYRIL','Emin misiniz?','Bu yarışmadaki ilerlemeniz silinecek.','Ana menüye dön',toHome,true)});$('modal-ok').addEventListener('click',()=>closeModal(true));$('modal-cancel').addEventListener('click',()=>closeModal(false));for(const key of ['half','necati','expert'])$(key).addEventListener('click',()=>useJoker(key));$('mute').addEventListener('click',()=>{muted=!muted;storeSet('necatiSound',muted?'off':'on');updateSound();if(muted){setAudioMuted(true);stopBgm()}else{audioInit();setAudioMuted(false);if(scene==='game')startBgm();else sfx('select')}});
+document.addEventListener('keydown',e=>{if(!$('overlay').hidden){if(e.key==='Escape'){e.preventDefault();closeModal(false)}if(e.key==='Tab'){e.preventDefault();const buttons=[$('modal-cancel'),$('modal-ok')].filter(b=>!b.hidden),idx=buttons.indexOf(document.activeElement);buttons[(idx+(e.shiftKey?buttons.length-1:1))%buttons.length]?.focus()}return}if(scene!=='game'||e.repeat||!state)return;if(['a','b','c','d','1','2','3','4'].includes(e.key.toLowerCase())){let i='abcd'.indexOf(e.key.toLowerCase());if(i<0)i=Number(e.key)-1;select(i)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){setAudioMuted(true);stopBgm()}else{setAudioMuted(muted);if(scene==='game')startBgm()}});
+updateSound();updateRecord();
+</script>
+</body>
+</html>
