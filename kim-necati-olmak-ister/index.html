@@ -44,13 +44,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .host-verdicts{margin-top:22px;padding-top:16px;border-top:1px solid #ffffff20}
 .verdict-chip{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 4px;min-width:0;border:1px solid #ffffff24;border-radius:9px;background:#0b1528;color:#c3d0e1;font-size:11px;font-weight:750}
 .verdict-chip .verdict-icon{font-size:23px;line-height:1;font-weight:950}
-.verdict-chip.accepted,.ladder-row .check.accepted{color:#65e8a4}
-.verdict-chip.rejected,.ladder-row .check.rejected{color:#ff858c}
-.verdict-chip.accepted{border-color:#65e8a45c;background:#12302c}
-.verdict-chip.rejected{border-color:#ff858c66;background:#381e2b}
+.verdict-chip.correct,.ladder-row .check.correct{color:#65e8a4}
+.verdict-chip.incorrect,.ladder-row .check.incorrect{color:#ff858c}
+.verdict-chip.correct{border-color:#65e8a45c;background:#12302c}
+.verdict-chip.incorrect{border-color:#ff858c66;background:#381e2b}
 .ladder-row .check{display:grid;place-items:center;min-width:0;font-size:15px;line-height:1;font-weight:950;color:#8da0ba}
-.ladder-row.done .check:not(.accepted):not(.rejected){color:#8da0ba}
-.ladder-row .check.accepted,.ladder-row .check.rejected{border-radius:5px;background:#0c182b;padding:3px 1px}
+.ladder-row.done .check:not(.correct):not(.incorrect){color:#8da0ba}
+.ladder-row .check.correct,.ladder-row .check.incorrect{border-radius:5px;background:#0c182b;padding:3px 1px}
 .result-verdicts{max-width:470px;margin:0 auto 22px;text-align:left}
 .result-verdicts .verdict-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .host-verdicts[hidden],.result-verdicts[hidden]{display:none}
@@ -284,7 +284,7 @@ function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.fl
 function choose(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function makeRun(){return questionTiers.flatMap(tier=>shuffle(tier.map(pool=>choose(pool)))).map(([cat,q,correct,...wrong])=>({cat,q,correct,choices:shuffle([correct,...wrong])}))}
 function updateRecord(){let b=Number(storeGet('necatiBest16',0));$('record').textContent=b?'En iyi derecen: '+b+' / '+QUESTION_COUNT+' · '+fmt(prizes[b-1]||0)+' Safi':''}
-function renderVerdicts(container,from,to){container.replaceChildren();for(let i=from;i<Math.min(to,state.reviewed);i++){const accepted=state.answerMarks[i];const chip=document.createElement('div');chip.className='verdict-chip '+(accepted?'accepted':'rejected');chip.setAttribute('aria-label',(i+1)+'. soru: '+(accepted?'Onaylandı':'Onaylanmadı'));const label=document.createElement('span');label.textContent=(i+1)+'. soru';const icon=document.createElement('span');icon.className='verdict-icon';icon.textContent=accepted?'✓':'✕';icon.setAttribute('aria-hidden','true');chip.append(label,icon);container.append(chip)}}
+function renderVerdicts(container,from,to){container.replaceChildren();for(let i=from;i<Math.min(to,state.reviewed);i++){const correct=state.answerMarks[i];const chip=document.createElement('div');chip.className='verdict-chip '+(correct?'correct':'incorrect');chip.setAttribute('aria-label',(i+1)+'. soru: '+(correct?'Doğru cevap':'Yanlış cevap'));const label=document.createElement('span');label.textContent=(i+1)+'. soru';const icon=document.createElement('span');icon.className='verdict-icon';icon.textContent=correct?'✓':'✕';icon.setAttribute('aria-hidden','true');chip.append(label,icon);container.append(chip)}}
 function showHostPopup(label,message,status='',revealVerdicts=false){const pop=$('host-pop');$('host-pop-label').textContent=label;$('host-pop-message').textContent=message;$('host-pop-status').textContent=status;$('host-pop-verdicts').hidden=!revealVerdicts;$('host-pop-marks').replaceChildren();if(revealVerdicts)renderVerdicts($('host-pop-marks'),state.reviewed-4,state.reviewed);pop.hidden=false}
 function hideHostPopup(){$('host-pop').hidden=true}
 function setScene(next){hideHostPopup();scene=next;for(const s of ['landing','game','result'])$(s).hidden=s!==next;$('home').hidden=next!=='game';$('footer').hidden=next==='landing';if(next!=='game')stopBgm();window.scrollTo(0,0)}
@@ -293,7 +293,7 @@ function closeModal(run,restore=true){const fn=run?modalAction:modalCancel;modal
 function toHome(){clearTimeout(resolveTimer);resolveTimer=null;if(!$('overlay').hidden)closeModal(false,false);state=null;updateRecord();setScene('landing');$('start').focus()}
 function startGame(){clearTimeout(resolveTimer);resolveTimer=null;document.querySelectorAll('.confetti').forEach(e=>e.remove());state={questions:makeRun(),index:0,selected:null,phase:'select',removed:new Set(),used:{half:false,necati:false,expert:false},completed:0,approved:0,reviewed:0,answerMarks:[],blockCorrect:0};setScene('game');$('host-line').textContent='Hoş geldiniz. İlk sorumuz geliyor.';renderQuestion();sfx('intro');startBgm()}
 function questionNow(){return state.questions[state.index]}
-function renderLadder(){const list=$('ladder');list.replaceChildren();for(let i=prizes.length-1;i>=0;i--){const el=document.createElement('div');el.className='ladder-row'+(i===state.index?' current':'')+(i<state.completed?' done':'')+(i===QUESTION_COUNT-1?' top':'')+((i+1)%4===0?' checkpoint':'');const step=document.createElement('span');step.className='step';step.textContent=String(i+1).padStart(2,'0');const num=document.createElement('span');num.className='num';num.textContent=fmt(prizes[i]);const check=document.createElement('span');check.className='check';if(i<state.reviewed){const accepted=state.answerMarks[i];check.className+=' '+(accepted?'accepted':'rejected');check.textContent=accepted?'✓':'✕';check.setAttribute('aria-label',accepted?'Onaylandı':'Onaylanmadı');check.title=accepted?'Jüri onayladı':'Jüri onaylamadı'}else{check.textContent=i<state.completed?'·':i===state.index?'›':'';if(i<state.completed)check.setAttribute('aria-label','Değerlendirme bekliyor')}el.append(step,num,check);list.append(el)}$('earned').textContent=fmt(prizes[state.approved-1]||0)+' Safi'}
+function renderLadder(){const list=$('ladder');list.replaceChildren();for(let i=prizes.length-1;i>=0;i--){const el=document.createElement('div');el.className='ladder-row'+(i===state.index?' current':'')+(i<state.completed?' done':'')+(i===QUESTION_COUNT-1?' top':'')+((i+1)%4===0?' checkpoint':'');const step=document.createElement('span');step.className='step';step.textContent=String(i+1).padStart(2,'0');const num=document.createElement('span');num.className='num';num.textContent=fmt(prizes[i]);const check=document.createElement('span');check.className='check';if(i<state.reviewed){const correct=state.answerMarks[i];check.className+=' '+(correct?'correct':'incorrect');check.textContent=correct?'✓':'✕';check.setAttribute('aria-label',correct?'Doğru cevap':'Yanlış cevap');check.title=correct?'Doğru cevap':'Yanlış cevap'}else{check.textContent=i<state.completed?'·':i===state.index?'›':'';if(i<state.completed)check.setAttribute('aria-label','Değerlendirme bekliyor')}el.append(step,num,check);list.append(el)}$('earned').textContent=fmt(prizes[state.approved-1]||0)+' Safi'}
 function syncButtons(){const locked=state.phase!=='select';$('home').disabled=locked;for(const key of ['half','necati','expert'])$(key).disabled=locked||state.used[key]}
 function renderQuestion(){const q=questionNow();state.selected=null;state.removed=new Set();state.phase='select';$('round').textContent='SORU '+String(state.index+1).padStart(2,'0')+' / '+QUESTION_COUNT;$('level').textContent=(Math.floor(state.index/4)+1)+'. KADEME · '+LEVEL_NAMES[Math.floor(state.index/4)];$('reward').textContent=fmt(prizes[state.index])+' SAFİ';$('progress-fill').style.width=(state.index/QUESTION_COUNT*100)+'%';$('category').textContent=q.cat;$('question').textContent=q.q;$('message').textContent='Cevabınızı seçin.';const a=$('answers');a.replaceChildren();q.choices.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.dataset.index=i;b.setAttribute('aria-pressed','false');const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i];const ans=document.createElement('span');ans.className='ans-label';ans.textContent=label;b.append(letter,ans);b.addEventListener('click',()=>select(i));a.append(b)});$('question-card').classList.remove('pulse');void $('question-card').offsetWidth;$('question-card').classList.add('pulse');renderLadder();syncButtons()}
 function select(i){if(!state||state.phase!=='select'||!$('overlay').hidden||state.removed.has(i)||!Number.isInteger(i)||i<0||i>=questionNow().choices.length)return;state.selected=i;state.phase='checking';for(const b of $('answers').children){const yes=Number(b.dataset.index)===i;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes));b.disabled=true}$('message').textContent='Cevabınız kaydedildi.';sfx('select');syncButtons();resolveTimer=setTimeout(evaluate,180)}
@@ -301,7 +301,7 @@ function evaluate(){
 resolveTimer=null;if(!state||state.phase!=='checking')return;
 const picked=questionNow().choices[state.selected];
 const accepted=picked!==questionNow().correct;
-state.answerMarks[state.index]=accepted;
+state.answerMarks[state.index]=!accepted;
 if(!accepted)state.blockCorrect++;
 state.completed++;
 const gate=state.completed%4===0;
